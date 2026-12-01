@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Vlačić · Sajtovi za male biznise</title>
+<meta name="description" content="Studio Vlačić — sajtovi i reklamne stranice za male lokalne biznise, uz digitalne čestitke, diplome i najave. Pogledajte radove.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://visnja77.github.io/">
+<meta property="og:title" content="Studio Vlačić · Sajtovi za male biznise">
+<meta property="og:description" content="Sajtovi i reklamne stranice za lokale, ketering, vrtiće i majstore. Pogledajte radove i cene.">
+<meta property="og:image" content="https://visnja77.github.io/radovi/ember-and-table.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1a2e; --navy-2:#16243d; --navy-3:#1e3050;
+    --gold:#c9a45c; --gold-soft:#e4cc96;
+    --cream:#f6efe2; --cream-2:#ece2cf;
+    --cherry:#a3182a; --cherry-2:#d23a4b;
+    --ink:#1b1b22; --muted:#6c6a72;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+
+  /* višnja motiv */
+  .cherry{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.15em}
+  .sec-mark{display:flex;align-items:center;gap:.6rem;color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.9rem}
+  .sec-mark .cherry{width:22px;height:22px}
+
+  /* HERO */
+  .hero{background:radial-gradient(120% 90% at 80% 0%,var(--navy-3) 0%,var(--navy) 60%);color:var(--cream);position:relative;overflow:hidden;padding:1.4rem 0 5.5rem}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+  .logo-badge{width:42px;height:42px;border-radius:50%;background:#0a0f1c;border:1.5px solid var(--gold);display:grid;place-items:center}
+  .logo-badge .cherry{width:24px;height:24px}
+  .logo b{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+  .logo small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-top:-.15rem}
+  .nav a.mail{font-size:.85rem;text-decoration:none;border:1px solid rgba(228,204,150,.45);padding:.5rem .95rem;border-radius:999px;color:var(--gold-soft)}
+  .hero-body{margin-top:4.5rem;max-width:720px;position:relative;z-index:2}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:500}
+  .hero h1 em{color:var(--gold-soft);font-style:italic}
+  .hero p{margin-top:1.2rem;font-size:1.08rem;color:#cfd5e2;max-width:560px}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:700;font-size:.95rem;padding:.9rem 1.4rem;border-radius:999px;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-ghost{border:1px solid rgba(246,239,226,.35);color:var(--cream)}
+  .hero-cherries{position:absolute;right:-30px;top:90px;width:min(420px,48vw);opacity:.9;z-index:1;animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @media (max-width:720px){.hero-cherries{opacity:.22;right:-80px;top:120px;width:300px}}
+
+  /* RADOVI */
+  section{padding:5.5rem 0}
+  .head{max-width:640px;margin-bottom:2.8rem}
+  .head h2{font-size:clamp(2rem,4.5vw,3rem)}
+  .head p{color:var(--muted);margin-top:.7rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.6rem}
+  .card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 32px -18px rgba(15,26,46,.35);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
+  .card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 44px -20px rgba(15,26,46,.45)}
+  .browser{background:var(--cream-2);padding:.9rem .9rem 0}
+  .bar{display:flex;align-items:center;gap:.35rem;background:#fff;border-radius:10px 10px 0 0;padding:.45rem .6rem}
+  .bar i{width:8px;height:8px;border-radius:50%;background:#ddd4c3}
+  .bar span{margin-left:.5rem;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .screen{aspect-ratio:16/10;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:1rem}
+  .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  .info{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+  .tag{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .65rem;border-radius:999px}
+  .tag.real{background:#fbe5e8;color:var(--cherry)}
+  .tag.demo{background:#eef0f5;color:#4b5670}
+  .info h3{font-size:1.5rem}
+  .info p{color:var(--muted);font-size:.93rem}
+  .info .go{margin-top:auto;padding-top:.6rem;font-weight:700;font-size:.9rem;color:var(--cherry);text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}
+  .info .go:hover{text-decoration:underline}
+  .card .corner,.dcard .corner{position:absolute;top:.55rem;right:.7rem;width:20px;height:20px;opacity:.85}
+
+  /* DIGITALNI PROIZVODI */
+  .digital{background:var(--cream-2)}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1.4rem}
+  .dcard{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 32px -18px rgba(15,26,46,.35);display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s}
+  .dcard:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 44px -20px rgba(15,26,46,.45)}
+  .media{aspect-ratio:4/5;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+  .media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+  .media.fit{background:#f3ebdc;padding:1rem}
+  .media.fit img{object-fit:contain;height:auto;max-height:100%;border-radius:6px;box-shadow:0 10px 24px -14px rgba(15,26,46,.5)}
+  .tag.dig{background:#fbf1dc;color:#8a6420}
+
+  /* O MENI */
+  .about{background:var(--navy);color:var(--cream)}
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .about h2{font-size:clamp(2rem,4.5vw,3rem)}
+  .about p{color:#cfd5e2;margin-top:1rem}
+  .about .quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;color:var(--gold-soft);border-left:2px solid var(--gold);padding-left:1.2rem;margin-top:1.6rem}
+  .steps{display:grid;gap:1rem}
+  .step{display:flex;gap:1rem;background:var(--navy-2);border:1px solid rgba(201,164,92,.18);border-radius:var(--r);padding:1.2rem 1.3rem}
+  .step .cherry{width:28px;height:28px;flex:none}
+  .step b{display:block;color:var(--cream)}
+  .step span{color:#aeb6c8;font-size:.92rem}
+
+  /* PAKETI */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;max-width:820px}
+  .plan{background:#fff;border-radius:var(--r);padding:2rem 1.8rem;border:1px solid var(--cream-2);position:relative}
+  .plan.best{border:2px solid var(--gold)}
+  .plan .badge{position:absolute;top:-.8rem;left:1.6rem;background:var(--gold);color:var(--navy);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border-radius:999px}
+  .plan h3{font-size:1.7rem}
+  .price{font-family:"Cormorant Garamond",serif;font-size:2.6rem;font-weight:600;color:var(--cherry);margin:.4rem 0 1rem}
+  .price small{font-family:"Manrope",sans-serif;font-size:.85rem;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;display:grid;gap:.55rem}
+  .plan li{display:flex;gap:.55rem;font-size:.94rem}
+  .plan li .cherry{width:16px;height:16px;flex:none;margin-top:.25rem}
+  .note{color:var(--muted);font-size:.85rem;margin-top:1.4rem;max-width:820px}
+
+  /* KONTAKT */
+  .contact{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);text-align:center}
+  .contact h2{font-size:clamp(2.1rem,5vw,3.2rem)}
+  .contact p{color:var(--muted);max-width:520px;margin:.8rem auto 0}
+  .contact .btn{margin-top:1.8rem}
+  .contact .btn-gold{background:var(--navy);color:var(--cream)}
+  footer{background:var(--navy);color:#8f99b0;font-size:.82rem;padding:1.6rem 0;text-align:center}
+  footer .cherry{width:16px;height:16px}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.hero-cherries{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Višnja (ponavljajući motiv) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="cg" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#e2505f"/><stop offset=".55" stop-color="#a3182a"/><stop offset="1" stop-color="#6e0f1c"/>
+    </radialGradient>
+    <symbol id="cherry" viewBox="0 0 64 64">
+      <path d="M33 6 C30 20 22 30 18 40" fill="none" stroke="#5b4a2a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M33 6 C36 20 42 30 46 42" fill="none" stroke="#5b4a2a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M33 7 C40 2 50 3 55 9 C47 12 39 11 33 7Z" fill="#5f7d3a"/>
+      <circle cx="18" cy="47" r="12" fill="url(#cg)"/>
+      <circle cx="46" cy="49" r="12" fill="url(#cg)"/>
+      <ellipse cx="14" cy="42" rx="3.2" ry="2" fill="#fff" opacity=".55" transform="rotate(-30 14 42)"/>
+      <ellipse cx="42" cy="44" rx="3.2" ry="2" fill="#fff" opacity=".55" transform="rotate(-30 42 44)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#">
+        <span class="logo-badge"><svg class="cherry"><use href="#cherry"/></svg></span>
+        <span><b>Studio Vlačić</b><small>Kreativni studio</small></span>
+      </a>
+      <a class="mail" href="mailto:studiovlacic@gmail.com">Pišite mi</a>
+    </nav>
+
+    <div class="hero-body">
+      <h1>Sajtovi za male biznise, <em>napravljeni s pažnjom.</em></h1>
+      <p>Ja sam Višnja i pravim sajtove i reklamne stranice za lokale, ketering, vrtiće, majstore i sve koji žele da ih ljudi lakše pronađu na internetu. Radim i digitalne čestitke, diplome i najave za društvene mreže.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="#radovi">Pogledajte radove</a>
+        <a class="btn btn-ghost" href="#digitalno">Čestitke i diplome</a>
+        <a class="btn btn-ghost" href="#paketi">Cene</a>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-cherries" viewBox="0 0 64 64" aria-hidden="true"><use href="#cherry"/></svg>
+</header>
+
+<section id="radovi">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="sec-mark"><svg class="cherry"><use href="#cherry"/></svg>Radovi</div>
+      <h2>Ono što sam do sada napravila</h2>
+      <p>Pravi klijenti i demo koncepti. Klik na karticu otvara sajt.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="digital" id="digitalno">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="sec-mark"><svg class="cherry"><use href="#cherry"/></svg>Digitalni proizvodi</div>
+      <h2>Čestitke, diplome i najave</h2>
+      <p>Digitalni materijali koji se šalju porukom ili objavljuju na društvenim mrežama: za proslave, poklone i reklamu vašeg biznisa.</p>
+    </div>
+    <div class="dgrid">
+      <article class="dcard reveal">
+        <div class="media" style="background:#faeee2"><video src="digital/cestitka.mp4" poster="digital/cestitka-poster.jpg" autoplay muted loop playsinline aria-label="Animirana čestitka za rođenje deteta: zaljubljeni par, srce, pa beba sa medom" style="object-fit:contain"></video></div>
+        <div class="info"><span class="tag dig">Animirana čestitka</span><h3>Čestitka za rođenje deteta</h3><p>Od zaljubljenog para, preko srca, do bebe sa medom, sa imenom, datumom, težinom i dužinom. Za slanje preko Vibera, WhatsApp-a ili Instagrama.</p></div>
+        <svg class="corner"><use href="#cherry"/></svg>
+      </article>
+      <article class="dcard reveal">
+        <div class="media fit"><img src="digital/rodjendan50.jpg" alt="Elegantna čestitka za 50. rođendan sa novčanicom od 50 evra"></div>
+        <div class="info"><span class="tag dig">Čestitka</span><h3>Čestitka za 50. rođendan</h3><p>Elegantna čestitka sa duhovitom porukom „Čisto da vidiš da 50 i nije mnogo!“, za slanje ili štampu.</p></div>
+        <svg class="corner"><use href="#cherry"/></svg>
+      </article>
+      <article class="dcard reveal">
+        <div class="media fit"><img src="digital/diploma.jpg" alt="Šaljiva diploma „za izuzetnu izdržljivost“ sa sovom u akademskoj kapi"></div>
+        <div class="info"><span class="tag dig">Diploma</span><h3>Diploma po meri</h3><p>Šaljiva ili svečana diploma sa ilustracijom i ličnim tekstom, za koleginicu, prijatelja ili ekipu. Može i za štampu.</p></div>
+        <svg class="corner"><use href="#cherry"/></svg>
+      </article>
+      <article class="dcard reveal">
+        <div class="media"><video src="digital/vodic-najava.mp4" poster="digital/vodic-poster.jpg" autoplay muted loop playsinline aria-label="Video najava besplatnog vodiča"></video></div>
+        <div class="info"><span class="tag dig">Reklama · video</span><h3>Najava za društvene mreže</h3><p>Kratak video za Facebook i Instagram, ovde za besplatan vodič „Kako da vas nađu na Google-u za 30 minuta“.</p></div>
+        <svg class="corner"><use href="#cherry"/></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="sec-mark"><svg class="cherry"><use href="#cherry"/></svg>O meni</div>
+      <h2>Nov studio, ozbiljan pristup</h2>
+      <p>Studio Vlačić je mlad studio iz Beograda. Ne radim šablonski: svaki sajt pravim prema tome čime se bavite i kome se obraćate, tako da izgleda kao vi.</p>
+      <p>Radim direktno sa vama, bez posrednika i komplikacija, i sve objašnjavam jednostavno.</p>
+      <div class="quote">„Lepo je kad vas ljudi pronađu, a još lepše kad im se odmah dopadne ono što vide.“</div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><svg class="cherry"><use href="#cherry"/></svg><div><b>1. Javite se</b><span>Kažete čime se bavite i pošaljete slike i osnovne podatke.</span></div></div>
+      <div class="step"><svg class="cherry"><use href="#cherry"/></svg><div><b>2. Pravim predlog</b><span>Vidite kako bi vaša stranica izgledala pre nego što bilo šta platite.</span></div></div>
+      <div class="step"><svg class="cherry"><use href="#cherry"/></svg><div><b>3. Online ste</b><span>Stranica je gotova i spremna za deljenje za oko 7 dana.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="paketi">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="sec-mark"><svg class="cherry"><use href="#cherry"/></svg>Online za 7 dana</div>
+      <h2>Jasne cene, bez iznenađenja</h2>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Start</h3>
+        <div class="price">5.000 <small>din · jednokratno</small></div>
+        <ul>
+          <li><svg class="cherry"><use href="#cherry"/></svg>Reklamna stranica sa vašim slikama i podacima</li>
+          <li><svg class="cherry"><use href="#cherry"/></svg>Prilagođena za mobilni telefon</li>
+          <li><svg class="cherry"><use href="#cherry"/></svg>Dugme za poziv i lokacija</li>
+        </ul>
+      </div>
+      <div class="plan best reveal">
+        <span class="badge">Preporuka</span>
+        <h3>Standard</h3>
+        <div class="price">9.000 <small>din · jednokratno</small></div>
+        <ul>
+          <li><svg class="cherry"><use href="#cherry"/></svg>Sve iz paketa Start</li>
+          <li><svg class="cherry"><use href="#cherry"/></svg>Više sekcija: usluge, galerija, cene</li>
+          <li><svg class="cherry"><use href="#cherry"/></svg>Pomoć oko Google profila</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Tačan sadržaj paketa dogovaramo zajedno, prema onome što vam treba.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap reveal">
+    <div class="sec-mark" style="justify-content:center"><svg class="cherry"><use href="#cherry"/></svg>Kontakt</div>
+    <h2>Hajde da napravimo i vaš</h2>
+    <p>Pišite mi šta radite, a ja vam šaljem predlog kako bi vaša stranica mogla da izgleda.</p>
+    <a class="btn btn-gold" href="mailto:studiovlacic@gmail.com">studiovlacic@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <svg class="cherry"><use href="#cherry"/></svg> &nbsp;Studio Vlačić · Beograd
+</footer>
+
+<script>
+/* ===== RADOVI =====
+   Da dodaš rad: kopiraj jedan blok { ... }.
+   slika: snimak ekrana u folderu radovi/
+   pravi: true = pravi klijent, false = demo koncept */
+const radovi = [
+  { naziv:"Pansion Dušica", opis:"Reklamna stranica za pansion za čuvanje mačaka u Zrenjaninu.",
+    link:"https://visnja77.github.io/Dusica/", pravi:true, slika:"radovi/dusica.jpg" },
+  { naziv:"Mali svet", opis:"Sajt vrtića: subvencije grada i potrebna dokumentacija odmah na prvoj strani.",
+    link:"https://visnja77.github.io/mali-svet/", pravi:false, slika:"radovi/mali-svet.jpg" },
+  { naziv:"Ember & Table", opis:"Koncept premium restorana: velike fotografije, ilustracije i efekti pri skrolovanju.",
+    link:"https://visnja77.github.io/restoran/", pravi:false, slika:"radovi/ember-and-table.jpg" },
+  { naziv:"Stolar Miloš", opis:"Stranica za stolara: nameštaj po meri, kuhinje i plakari, sa fotografijama radova.",
+    link:"https://visnja77.github.io/stolar-Milos/", pravi:true, slika:"radovi/stolar-milos.jpg" },
+  { naziv:"Optika Vizura", opis:"Koncept sajta optike: pregled vida, rate i pogodnosti za penzionere, uz animirani naslov.",
+    link:"https://visnja77.github.io/vizura/", pravi:false, slika:"radovi/optika-vizura.jpg" }
+];
+
+{
+  const cherry = '<svg class="corner"><use href="#cherry"/></svg>';
+  document.getElementById("grid").innerHTML = radovi.map(r => {
+    const host = r.link.replace(/^https?:\/\//,"").replace(/\/$/,"");
+    return `<article class="card reveal">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>${host}</span></div>
+        <div class="screen"><img src="${r.slika}" alt="${r.naziv}" loading="lazy"></div></div>
+      <div class="info">
+        <span class="tag ${r.pravi?'real':'demo'}">${r.pravi?'Klijent':'Demo koncept'}</span>
+        <h3>${r.naziv}</h3><p>${r.opis}</p>
+        <a class="go" href="${r.link}" target="_blank" rel="noopener">Pogledaj sajt →</a>
+      </div>${cherry}</article>`;
+  }).join("");
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
